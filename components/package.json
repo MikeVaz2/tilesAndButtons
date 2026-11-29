@@ -24,13 +24,13 @@
     "withSwipeGesture.js"
   ],
   "sideEffects": false,
-  "homepage": "https://github.com/MikeVaz2/tilesAndButtons/tree/main/components#readme",
+  "homepage": "https://github.com/tilesbuttons/tilesAndButtons/tree/main/components#readme",
   "bugs": {
-    "url": "https://github.com/MikeVaz2/tilesAndButtons/issues"
+    "url": "https://github.com/tilesbuttons/tilesAndButtons/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MikeVaz2/tilesAndButtons.git",
+    "url": "git+https://github.com/tilesbuttons/tilesAndButtons.git",
     "directory": "components"
   },
   "publishConfig": {

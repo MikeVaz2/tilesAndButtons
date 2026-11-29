@@ -21,7 +21,7 @@ ButtonElement.register();
 <tb-card><tb-button>Open</tb-button></tb-card>
 ```
 
-Colors come from [`@tilesbuttons/theme`](https://www.npmjs.com/package/@tilesbuttons/theme). Docs and source: https://github.com/MikeVaz2/tilesAndButtons/tree/main/components
+Colors come from [`@tilesbuttons/theme`](https://www.npmjs.com/package/@tilesbuttons/theme). Docs and source: https://github.com/tilesbuttons/tilesAndButtons/tree/main/components
 
 ## Configuration
 

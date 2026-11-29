@@ -8,7 +8,7 @@ Color theming for tilesAndButtons: CSS custom-property tokens that follow the vi
 npm i @tilesbuttons/theme
 ```
 
-From npm the files are in `node_modules/@tilesbuttons/theme/`. Source and docs: https://github.com/MikeVaz2/tilesAndButtons/tree/main/theme
+From npm the files are in `node_modules/@tilesbuttons/theme/`. Source and docs: https://github.com/tilesbuttons/tilesAndButtons/tree/main/theme
 
 ## Use
 
