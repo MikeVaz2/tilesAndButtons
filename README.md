@@ -18,7 +18,7 @@ Then load the theme CSS and the components script on your page. Each package REA
 
 ## Demo
 
-Demo link: not public yet. It is added here when the demo site is live.
+Live demo: https://mikevaz2.github.io/tilesAndButtons/
 
 ## Develop
 
