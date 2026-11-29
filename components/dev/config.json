@@ -1,0 +1,4 @@
+{
+  "*": { "surface": "solid" },
+  "demo-check": { "labels": { "ok": "Fetched" }, "space": "smaller" }
+}

@@ -1,0 +1,43 @@
+name: tests
+
+# Used once tilesAndButtons is its own repository. GitHub ignores this file inside the
+# LifeStyle monorepo, where .github/workflows/tilesandbuttons.yml runs the same suites.
+# Each package installs and tests on its own, in the official Playwright image.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.dir }} ${{ matrix.script }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: components, script: 'test:components-ci' }
+          - { dir: components, script: 'test:render' }
+          - { dir: space, script: test }
+          - { dir: theme, script: test }
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    env:
+      HOME: /root
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install npm packages
+        run: npm install --no-audit --no-fund
+        working-directory: ${{ matrix.dir }}
+        timeout-minutes: 3
+      - name: Test
+        run: npm run ${{ matrix.script }}
+        working-directory: ${{ matrix.dir }}
+        timeout-minutes: 5

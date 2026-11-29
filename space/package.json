@@ -1,0 +1,24 @@
+{
+  "name": "@tilesbuttons/space",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Relative space model (data-space levels and steps, em tokens) and the <tb-space> control",
+  "type": "module",
+  "main": "space.js",
+  "files": [
+    "space.js",
+    "space.css",
+    "no-flash.js"
+  ],
+  "scripts": {
+    "test": "wtr",
+    "serve": "npx --yes http-server . -p 8090 -c-1"
+  },
+  "author": "Mikhail Vazhenin",
+  "devDependencies": {
+    "@esm-bundle/chai": "^4.3.4-fix.0",
+    "@web/test-runner": "^0.20.0",
+    "@web/test-runner-commands": "^0.9.0",
+    "@web/test-runner-playwright": "^0.11.0"
+  }
+}

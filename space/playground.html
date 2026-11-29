@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Space playground</title>
+    <script>
+      try{var s=localStorage.getItem('tb-space');if(/^(xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large)$/.test(s))document.documentElement.setAttribute('data-space',s)}catch(e){}
+    </script>
+    <link rel="stylesheet" href="../theme/theme.css" />
+    <link rel="stylesheet" href="./space.css" />
+    <script type="module" src="./space.js"></script>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5em max(16px, 4vw); color: #1b1f24; background: radial-gradient(55% 45% at 12% 8%, light-dark(rgb(47 111 222 / 0.22), rgb(122 167 255 / 0.2)), transparent 70%), radial-gradient(50% 55% at 92% 88%, light-dark(rgb(177 108 255 / 0.2), rgb(139 92 246 / 0.22)), transparent 70%), #fafafa; background-attachment: fixed; color-scheme: light dark; }
+      header { position: sticky; top: 0.5em; z-index: 1; padding: 0.5em 1em; border-radius: 1em; display: flex; flex-wrap: wrap; gap: 1em; align-items: center; justify-content: space-between; }
+      h1 { font-size: 1.4em; margin: 0; }
+      h2 { font-size: 1em; margin: 2em 0 0.5em; }
+      p { margin: 0.25em 0; max-width: 65ch; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16em, 1fr)); gap: 1em; align-items: start; }
+      .box { border: var(--tb-border-width) solid #9aa1ab; border-radius: var(--tb-border-radius); background: #fff8; cursor: pointer; user-select: none; display: flex; flex-direction: column; }
+      .box > .box { margin-top: 0; }
+      .tag { font: 0.75em ui-monospace, monospace; color: #5f6670; }
+      .chip { display: inline-flex; gap: var(--tb-gap); }
+      .chip span { padding: 0.25em 0.6em; border: var(--tb-border-width) solid #9aa1ab; border-radius: 999px; }
+      code { font-family: ui-monospace, monospace; }
+      @media (prefers-color-scheme: dark) {
+        body { color: #e8eaed; background: radial-gradient(55% 45% at 12% 8%, light-dark(rgb(47 111 222 / 0.22), rgb(122 167 255 / 0.2)), transparent 70%), radial-gradient(50% 55% at 92% 88%, light-dark(rgb(177 108 255 / 0.2), rgb(139 92 246 / 0.22)), transparent 70%), #111418; background-attachment: fixed; }
+        .box { background: #fff1; }
+        .tag { color: #9aa1ab; }
+      }
+    </style>
+  </head>
+  <body>
+    <header data-surface="glass">
+      <h1>Space playground</h1>
+      <tb-space></tb-space>
+    </header>
+    <p>Each box shows <code>data-space</code> → font size / padding in px. Text and spacing scale together.
+      <strong>Click a box</strong> to cycle: none → small → medium → large → x-large → smaller → larger.</p>
+    <p>The control above sizes the page root, so every level rescales, just as the browser's font-size setting would. Levels are anchored to the root, so they ignore their parent; steps follow it.</p>
+
+    <h2>Levels: multiples of the viewer's font size, ignore the parent</h2>
+    <div class="grid">
+      <div class="box" data-space-model="relative" data-space="small"></div>
+      <div class="box" data-space-model="relative" data-space="medium"></div>
+      <div class="box" data-space-model="relative" data-space="x-large"></div>
+      <div class="box" data-space-model="relative" data-space="xxx-large"><div class="box" data-space-model="relative" data-space="small"></div></div>
+    </div>
+
+    <h2>Steps: relative to the parent, they compose</h2>
+    <div class="grid">
+      <div class="box" data-space-model="relative" data-space="large"><div class="box" data-space-model="relative" data-space="smaller"><div class="box" data-space-model="relative" data-space="smaller"></div></div></div>
+      <div class="box" data-space-model="relative" data-space="small"><div class="box" data-space-model="relative" data-space="larger"><div class="box" data-space-model="relative" data-space="larger"></div></div></div>
+      <div class="box" data-space-model="relative" data-space="x-large"><div class="box" data-space-model="relative"><div class="box" data-space-model="relative" data-space="larger"></div></div></div>
+    </div>
+
+    <h2>One attribute scales a whole component</h2>
+    <div class="grid">
+      <div class="box" data-space-model="relative" data-space="small"><div class="chip"><span>Tag</span><span>Chip</span><span>Pill</span></div></div>
+      <div class="box" data-space-model="relative" data-space="large"><div class="chip"><span>Tag</span><span>Chip</span><span>Pill</span></div></div>
+      <div class="box" data-space-model="relative" data-space="xx-large"><div class="chip"><span>Tag</span><span>Chip</span><span>Pill</span></div></div>
+    </div>
+
+    <script type="module">
+      const CYCLE = [null, 'small', 'medium', 'large', 'x-large', 'smaller', 'larger'];
+      const label = () => {
+        for (const box of document.querySelectorAll('.box')) {
+          let tag = box.querySelector(':scope > .tag');
+          if (!tag) box.prepend((tag = Object.assign(document.createElement('div'), {className: 'tag'})));
+          const s = getComputedStyle(box);
+          const v = box.getAttribute('data-space');
+          tag.textContent = `${v ?? '(none)'} → ${parseFloat(s.fontSize).toFixed(1)}px / pad ${parseFloat(s.paddingTop).toFixed(1)}px`;
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const box = e.target.closest('.box');
+        if (!box) return;
+        const next = CYCLE[(CYCLE.indexOf(box.getAttribute('data-space')) + 1) % CYCLE.length];
+        next === null ? box.removeAttribute('data-space') : box.setAttribute('data-space', next);
+        requestAnimationFrame(label);
+      });
+      document.addEventListener('tb-space-change', () => requestAnimationFrame(label));
+      label();
+    </script>
+  </body>
+</html>

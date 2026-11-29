@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-space="medium">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tb-button and tb-card outside the repo</title>
+    <!-- Copy components/*.js to tb/components/, theme/theme.css to tb/theme.css and space/space.css to tb/space.css. -->
+    <link rel="stylesheet" href="tb/theme.css" />
+    <link rel="stylesheet" href="tb/space.css" />
+    <style>
+      body { margin: 0; padding: 2em; font-family: system-ui, sans-serif; background: var(--tb-background-color); color: var(--tb-font-color); }
+      .row { display: flex; gap: 1em; align-items: center; margin-bottom: 1.5em; }
+      .backdrop { padding: 1.5em; background: linear-gradient(135deg, #0b57d0, #00a37a); border-radius: 1em; }
+      tb-card { width: 12em; border: 1px solid var(--tb-border-color); --tb-padding: 0.5em; }
+    </style>
+    <script type="module">
+      import {ButtonElement, CardElement} from "./tb/components/index.js";
+      ButtonElement.register();
+      CardElement.register();
+    </script>
+  </head>
+  <body>
+    <div class="row">
+      <tb-button>Plain</tb-button>
+      <tb-button><span slot="icon">★</span>With icon</tb-button>
+      <tb-button disabled>Disabled</tb-button>
+    </div>
+    <div class="row backdrop">
+      <tb-button data-surface="glass">Glass</tb-button>
+    </div>
+    <div class="row">
+      <tb-card>
+        <b slot="top-left">3</b>
+        <strong>Part name</strong>
+        <tb-button slot="bottom">Add</tb-button>
+      </tb-card>
+      <div data-theme="dark" style="padding: 1em; background: var(--tb-background-color); color: var(--tb-font-color)">
+        <tb-button>Dark</tb-button>
+      </div>
+    </div>
+  </body>
+</html>

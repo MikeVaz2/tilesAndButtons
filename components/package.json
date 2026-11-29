@@ -1,0 +1,101 @@
+{
+  "name": "@tilesbuttons/components",
+  "version": "0.1.0",
+  "description": "Small web components on a plain base class: card, button, config and swipe gestures. Lit-free, no build step.",
+  "license": "MIT",
+  "author": "Mikhail Vazhenin",
+  "type": "module",
+  "main": "index.js",
+  "module": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./*.js": "./*.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "base.js",
+    "styles.js",
+    "swipe.js",
+    "withConfig.js",
+    "configRuntime.js",
+    "withHandleEvent.js",
+    "withRegister.js",
+    "withSwipeGesture.js"
+  ],
+  "sideEffects": false,
+  "homepage": "https://github.com/MikeVaz2/tilesAndButtons/tree/main/components#readme",
+  "bugs": {
+    "url": "https://github.com/MikeVaz2/tilesAndButtons/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MikeVaz2/tilesAndButtons.git",
+    "directory": "components"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "card",
+    "button",
+    "swipe",
+    "gestures"
+  ],
+  "scripts": {
+    "build": "echo \"This is not a TypeScript project, so no need to build.\"",
+    "lint": "npm run lint:lit-analyzer && npm run lint:eslint",
+    "lint:eslint": "npm --prefix .. install --no-audit --no-fund && npm --prefix .. run lint",
+    "lint:lit-analyzer": "lit-analyzer card.js",
+    "format": "prettier \"**/*.{cjs,html,js,json,md,ts}\" --ignore-path ./.eslintignore --write",
+    "docs": "npm run docs:clean && npm run analyze && npm run docs:build && npm run docs:assets && npm run docs:gen",
+    "docs:clean": "rimraf docs",
+    "docs:gen": "eleventy --config=.eleventy.cjs",
+    "docs:gen:watch": "eleventy --config=.eleventy.cjs --watch",
+    "docs:build": "rollup -c --file docs/my-element.bundled.js",
+    "docs:assets": "cp node_modules/prismjs/themes/prism-okaidia.css docs/",
+    "docs:serve": "wds --root-dir=docs --node-resolve --watch",
+    "analyze": "cem analyze --litelement --globs \"**/*.js\" --exclude docs",
+    "analyze:watch": "cem analyze --litelement --globs \"**/*.js\" --exclude docs --watch",
+    "serve": "wds --watch",
+    "serve:prod": "MODE=prod npm run serve",
+    "test": "npm run test:dev && npm run test:prod",
+    "test:dev": "wtr",
+    "test:watch": "wtr --watch",
+    "test:prod": "MODE=prod wtr",
+    "test:prod:watch": "MODE=prod wtr --watch",
+    "checksize": "rollup -c ; cat card.bundled.js | gzip -9 | wc -c ; rm my-element.bundled.js",
+    "test:space": "wtr --config web-test-runner.space.config.js",
+    "test:config": "wtr --config web-test-runner.config-pattern.config.js",
+    "test:gestures": "wtr --config web-test-runner.gestures.config.js",
+    "test:render": "wtr --config web-test-runner.render.config.js",
+    "test:register": "wtr --config web-test-runner.register.config.js",
+    "test:components-ci": "npm run test:space && npm run test:register && npm run test:config && npm run test:gestures",
+    "test:components": "npm run test:components-ci && npm run test:render"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^1.0.1",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^4.0.0",
+    "@babel/eslint-parser": "^7.17.0",
+    "@custom-elements-manifest/analyzer": "^0.6.3",
+    "@esm-bundle/chai": "^4.3.4-fix.0",
+    "@open-wc/testing": "^4.0.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-replace": "^5.0.7",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@web/dev-server": "^0.1.31",
+    "@web/dev-server-legacy": "^1.0.0",
+    "@web/test-runner": "^0.20.0",
+    "@web/test-runner-playwright": "^0.11.0",
+    "@webcomponents/webcomponentsjs": "^2.8.0",
+    "eslint": "^8.15.0",
+    "lit-analyzer": "^1.2.1",
+    "prettier": "^2.6.2",
+    "rimraf": "^3.0.2",
+    "rollup": "^4.18.0",
+    "rollup-plugin-summary": "^2.0.1"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme playground</title>
+    <script>
+      try{var t=localStorage.getItem('tb-theme');if(t==='light'||t==='dark'||t==='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+    </script>
+    <link rel="stylesheet" href="./theme.css" />
+    <script type="module" src="./theme.js"></script>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 1.5rem max(16px, 4vw); background: radial-gradient(55% 45% at 12% 8%, light-dark(rgb(47 111 222 / 0.22), rgb(122 167 255 / 0.2)), transparent 70%), radial-gradient(50% 55% at 92% 88%, light-dark(rgb(177 108 255 / 0.2), rgb(139 92 246 / 0.22)), transparent 70%); background-attachment: fixed; }
+      header { position: sticky; top: 0.5rem; z-index: 1; padding: 0.5rem 1rem; border-radius: 1rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+      h1 { font-size: 1.4rem; margin: 0; }
+      h2 { font-size: 1rem; margin: 2rem 0 0.5rem; }
+      p { margin: 0.25rem 0; max-width: 65ch; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+      .box { border: 1px solid var(--tb-border-color); border-radius: 0.5rem; padding: 0.75rem; min-height: 2.5rem; cursor: pointer; user-select: none; }
+      .box > .box { margin-top: 0.75rem; }
+      .tag { font: 12px ui-monospace, monospace; opacity: 0.8; }
+      code { font-family: ui-monospace, monospace; }
+      .showcase { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; padding: 1.25rem; border-radius: 1rem;
+        background: radial-gradient(circle at 18% 30%, light-dark(#7aa7ff, #2f6fde) 0 16%, transparent 17%),
+          radial-gradient(circle at 62% 70%, light-dark(#c9a4ff, #8b5cf6) 0 20%, transparent 21%),
+          radial-gradient(circle at 88% 22%, light-dark(#7fe3c6, #00a37a) 0 12%, transparent 13%); }
+      .showcase .box { min-height: 5rem; }
+    </style>
+  </head>
+  <body>
+    <header data-surface="glass">
+      <h1>Theme playground</h1>
+      <tb-theme></tb-theme>
+    </header>
+    <p>Page theme: pick Auto / Light / Dark above, or switch your OS mode while on Auto. Every box shows its
+      <code>data-theme</code> → resolved scheme. <strong>Click a box</strong> to cycle it: none → auto → light → dark → inverse.</p>
+
+    <h2>Inverse flips its context</h2>
+    <div class="grid">
+      <div class="box" data-theme="light"><div class="box" data-theme="inverse"></div></div>
+      <div class="box" data-theme="dark"><div class="box" data-theme="inverse"></div></div>
+      <div class="box" data-theme="auto"><div class="box" data-theme="inverse"></div></div>
+      <div class="box"><div class="box" data-theme="inverse"></div></div>
+    </div>
+
+    <h2>The nearest themed ancestor wins</h2>
+    <div class="grid">
+      <div class="box" data-theme="dark"><div class="box" data-theme="light"><div class="box" data-theme="inverse"></div></div></div>
+      <div class="box" data-theme="light"><div class="box" data-theme="dark"><div class="box" data-theme="inverse"></div></div></div>
+      <div class="box" data-theme="dark"><div class="box"><div class="box"><div class="box" data-theme="inverse"></div></div></div></div>
+    </div>
+
+    <h2>Inverse inside inverse</h2>
+    <div class="grid">
+      <div class="box" data-theme="light"><div class="box" data-theme="inverse"><div class="box" data-theme="inverse"><div class="box" data-theme="inverse"></div></div></div></div>
+    </div>
+
+    <h2>Glossy buttons follow the theme (Tab for the glow)</h2>
+    <div class="grid">
+      <div class="box" data-theme="light"><button>Light</button></div>
+      <div class="box" data-theme="dark"><button>Dark</button></div>
+      <div class="box" data-theme="light"><div class="box" data-theme="inverse"><button>Inverse</button></div></div>
+    </div>
+
+    <h2>Glass: tint follows the theme, inverse flips it</h2>
+    <div class="showcase">
+      <div class="box" data-surface="glass"></div>
+      <div class="box" data-surface="glass" data-theme="inverse"></div>
+      <div class="box" data-surface="glass" data-theme="dark"></div>
+      <div class="box" data-surface="glass" data-theme="light"></div>
+    </div>
+
+    <script type="module">
+      const CYCLE = [null, 'auto', 'light', 'dark', 'inverse'];
+      const label = () => {
+        for (const box of document.querySelectorAll('.box')) {
+          let tag = box.querySelector(':scope > .tag');
+          if (!tag) box.prepend((tag = Object.assign(document.createElement('div'), {className: 'tag'})));
+          const t = box.getAttribute('data-theme');
+          const scheme = getComputedStyle(box).getPropertyValue('--tb-scheme').trim();
+          tag.textContent = `${t === null ? '(none)' : t} → ${scheme}`;
+        }
+      };
+      document.addEventListener('click', (e) => {
+        const box = e.target.closest('.box');
+        if (!box || e.target.closest('button')) return;
+        e.stopPropagation();
+        const next = CYCLE[(CYCLE.indexOf(box.getAttribute('data-theme')) + 1) % CYCLE.length];
+        next === null ? box.removeAttribute('data-theme') : box.setAttribute('data-theme', next);
+        requestAnimationFrame(label);
+      });
+      document.addEventListener('tb-theme-change', () => requestAnimationFrame(label));
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => requestAnimationFrame(label));
+      label();
+    </script>
+  </body>
+</html>

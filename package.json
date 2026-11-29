@@ -1,0 +1,14 @@
+{
+  "name": "tilesandbuttons",
+  "private": true,
+  "description": "Folder-level tooling for tilesAndButtons: one ESLint config for every package. Each package has its own package.json.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0"
+  }
+}

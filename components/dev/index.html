@@ -1,0 +1,57 @@
+<!doctype html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>&lt;my-element> Demo</title>
+    <link rel="stylesheet" href="../../theme/theme.css"/>
+    <script type="module">
+      import {GameElement} from "./game.js";
+      GameElement.register('tb-game');
+
+      window._start = (gameEl) => {
+        // Load data
+        let data = {
+          height: 10,
+          length: 10,
+          mode: GameElement.realtime,
+          players: [{id: '1', name: 'Player 1'}, {id: '2', name: 'Player 2'}],
+          squares: [{
+            id: `0-0`,
+            playerId: '1',
+          }, {id: `9-9`, playerId: '2'}],
+        }
+
+        const squareMap = data.squares.reduce((map, sq, index) => {
+          map[`${sq.id}`] = sq;  
+          return map;
+        }, {});
+
+        console.log({squareMap})
+        
+        // Fill
+        for (let i=0;i<=data.height-1; i++) {
+          for (let j=0; j<data.length-1; j++) {
+            const sq = squareMap[`${i}-${j}`] || {id: `${i}-${j}`, power: 0, grow: 0};
+            gameEl.squares.push(sq);
+
+          }
+        }
+
+        data.players.forEach(player=>{
+          gameEl.players.push(player);
+        });
+
+        // Render
+        gameEl.squares = [...gameEl.squares]
+
+      }
+    </script>
+  </head>
+  <body>
+    <p><a href="./config.html">Configuration flows (static, dynamic, runtime)</a></p>
+
+     <tb-game data-length="10" data-height="10" oncanplay="window._start(this)">
+     </tb-game>
+  </body>
+</html>

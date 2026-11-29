@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configuration flows</title>
+    <link rel="stylesheet" href="../../theme/theme.css" />
+    <link rel="stylesheet" href="../../space/space.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 1rem;
+        background: var(--tb-background-color, Canvas);
+        color: var(--tb-font-color, CanvasText);
+      }
+      main {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      }
+      section {
+        border: 1px solid var(--tb-border-color, gray);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        min-width: 0;
+      }
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.1rem; margin-top: 0; }
+      pre {
+        font-size: 0.8rem;
+        overflow-x: auto;
+        background: color-mix(in srgb, currentColor 6%, transparent);
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
+      [data-surface='solid'] { outline: 2px solid currentColor; border-radius: 0.5em; }
+      :state(configuring) { opacity: 0.4; }
+      .wide { grid-column: 1 / -1; }
+    </style>
+  </head>
+  <body data-space-model="relative">
+    <h1>Configuration: static, dynamic, runtime</h1>
+    <p>
+      Precedence, lowest to highest: parent class → own <code>static config</code> → own runtime layer →
+      element attributes. The closest class wins. See <code>components/README.md</code>, “Configuration”.
+    </p>
+    <main>
+      <section>
+        <h2>1. Static (inherited)</h2>
+        <div class="row"><demo-button></demo-button><demo-check></demo-check></div>
+        <pre id="static"></pre>
+      </section>
+
+      <section>
+        <h2>2. Dynamic: <code>configure()</code></h2>
+        <div class="row"><demo-solid></demo-solid><demo-short></demo-short><demo-button></demo-button></div>
+        <pre id="dynamic"></pre>
+      </section>
+
+      <section>
+        <h2>3. Runtime: fetched JSON</h2>
+        <div class="row"><demo-button id="rt1"></demo-button><demo-check id="rt2"></demo-check></div>
+        <div class="row">
+          <button id="load">Load config.json</button>
+          <button id="broken">Load a broken URL</button>
+          <button id="reset">Reset</button>
+        </div>
+        <pre id="runtime"></pre>
+      </section>
+
+      <section>
+        <h2>4. Edge cases</h2>
+        <div class="row">
+          <button id="shadow">Global <code>labels.ok</code> on the base</button>
+          <button id="late">Config for a tag that registers later</button>
+          <button id="nested">Nested override, then <code>null</code></button>
+        </div>
+        <div class="row" id="late-slot"></div>
+        <pre id="edge"></pre>
+      </section>
+
+      <section class="wide">
+        <h2>5. Element attributes win</h2>
+        <div class="row">
+          <demo-button></demo-button>
+          <demo-button data-surface="solid"></demo-button>
+          <demo-button data-space="smaller"></demo-button>
+        </div>
+        <p>Same class; the second and third set <code>data-surface</code> / <code>data-space</code> themselves.</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import {ButtonElement, h} from '../index.js';
+      import {findBase} from '../withConfig.js';
+
+      const show = (id, value) => (document.getElementById(id).textContent = JSON.stringify(value, null, 2));
+      const logTo = (id) => {
+        const lines = [];
+        const orig = {warn: console.warn, info: console.info};
+        console.warn = (...a) => (lines.push('warn: ' + a.join(' ')), orig.warn(...a));
+        console.info = (...a) => (lines.push('info: ' + a.join(' ')), orig.info(...a));
+        return () => (Object.assign(console, orig), lines);
+      };
+
+      // 1. Static: each class declares only its own keys.
+      class DemoButton extends ButtonElement {
+        static config = {surface: 'glass', labels: {ok: 'OK', cancel: 'Cancel'}};
+        render() {
+          return h('button', {part: 'button'}, this.config.labels.ok);
+        }
+      }
+      class DemoCheck extends DemoButton {
+        static config = {space: 'larger', labels: {ok: 'Check'}};
+      }
+      customElements.define('demo-button', DemoButton);
+      customElements.define('demo-check', DemoCheck);
+      show('static', {
+        'DemoButton.config (own)': DemoButton.config,
+        'DemoCheck.config (own)': DemoCheck.config,
+        'DemoCheck.resolvedConfig': DemoCheck.resolvedConfig,
+      });
+
+      // 2. Dynamic: configure() returns a new subclass; DemoButton is untouched.
+      const Solid = DemoButton.configure({surface: 'solid', labels: {ok: 'Solid'}});
+      const Short = DemoButton.configure({labels: {ok: 'Go'}});
+      customElements.define('demo-solid', Solid);
+      customElements.define('demo-short', Short);
+      show('dynamic', {
+        'Solid.resolvedConfig': Solid.resolvedConfig,
+        'Short.resolvedConfig.labels': Short.resolvedConfig.labels,
+        'DemoButton.resolvedConfig (unchanged)': DemoButton.resolvedConfig,
+      });
+
+      // 3. Runtime: after registration, from a JSON file keyed by tag name.
+      const before = DemoCheck.resolvedConfig;
+      document.getElementById('load').onclick = async () => {
+        const ok = await DemoButton.loadConfig(new URL('./config.json', import.meta.url));
+        show('runtime', {ok, before, after: DemoCheck.resolvedConfig});
+      };
+      document.getElementById('broken').onclick = async () => {
+        const done = logTo('runtime');
+        const ok = await DemoButton.loadConfig(new URL('./missing.json', import.meta.url));
+        show('runtime', {ok, log: done(), 'DemoCheck.resolvedConfig (kept)': DemoCheck.resolvedConfig});
+      };
+      const Base = findBase(DemoButton);
+      document.getElementById('reset').onclick = async () => {
+        for (const C of [Base, DemoButton, DemoCheck]) await C.applyConfig({}, {replace: true});
+        show('runtime', {reset: true, 'DemoCheck.resolvedConfig': DemoCheck.resolvedConfig});
+      };
+
+      // 4. Edge cases.
+      document.getElementById('shadow').onclick = async () => {
+        const done = logTo('edge');
+        await Base.applyConfig({labels: {ok: 'Global'}});
+        show('edge', {
+          'Base.resolvedConfig.labels.ok': Base.resolvedConfig.labels.ok,
+          'DemoButton keeps its own': DemoButton.resolvedConfig.labels.ok,
+          log: done(),
+        });
+      };
+      document.getElementById('late').onclick = async () => {
+        const done = logTo('edge');
+        await DemoButton.loadConfig({'demo-late': {labels: {ok: 'Late'}}});
+        const lines = done();
+        setTimeout(async () => {
+          class Late extends DemoButton {}
+          customElements.define('demo-late', Late);
+          await customElements.whenDefined('demo-late');
+          await new Promise((r) => setTimeout(r)); // the pending config applies on registration
+          document.getElementById('late-slot').innerHTML = '<demo-late></demo-late>';
+          show('edge', {log: lines, 'registered 1 s later → Late.resolvedConfig.labels.ok': Late.resolvedConfig.labels.ok});
+        }, 1000);
+      };
+      document.getElementById('nested').onclick = async () => {
+        await DemoButton.applyConfig({labels: {ok: 'Nested'}});
+        const nested = DemoButton.resolvedConfig.labels;
+        await DemoButton.applyConfig({labels: {ok: null}});
+        show('edge', {'after {labels:{ok:"Nested"}}': nested, 'after {labels:{ok:null}}': DemoButton.resolvedConfig.labels});
+      };
+    </script>
+  </body>
+</html>

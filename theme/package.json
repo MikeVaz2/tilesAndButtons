@@ -1,0 +1,56 @@
+{
+  "name": "@tilesbuttons/theme",
+  "version": "0.1.0",
+  "description": "Color theme tokens (light, dark, auto, inverse) and the <tb-theme> control for web pages. No build step.",
+  "license": "MIT",
+  "author": "Mikhail Vazhenin",
+  "type": "module",
+  "main": "theme.js",
+  "exports": {
+    ".": "./theme.js",
+    "./theme.js": "./theme.js",
+    "./theme.css": "./theme.css",
+    "./no-flash.js": "./no-flash.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "theme.js",
+    "theme.css",
+    "no-flash.js"
+  ],
+  "sideEffects": [
+    "./theme.js",
+    "./theme.css"
+  ],
+  "homepage": "https://github.com/MikeVaz2/tilesAndButtons/tree/main/theme#readme",
+  "bugs": {
+    "url": "https://github.com/MikeVaz2/tilesAndButtons/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MikeVaz2/tilesAndButtons.git",
+    "directory": "theme"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  },
+  "keywords": [
+    "theme",
+    "dark-mode",
+    "light-dark",
+    "css-custom-properties",
+    "web-components",
+    "design-tokens"
+  ],
+  "scripts": {
+    "test": "wtr",
+    "serve": "npx --yes http-server . -p 8090 -c-1"
+  },
+  "devDependencies": {
+    "@esm-bundle/chai": "^4.3.4-fix.0",
+    "@web/test-runner": "^0.20.0",
+    "@web/test-runner-commands": "^0.9.0",
+    "@web/test-runner-playwright": "^0.11.0"
+  }
+}
