@@ -1,4 +1,4 @@
-// Explicit, flexible registration (#34). Runs with web-test-runner.register.config.js.
+// Explicit, flexible registration. Runs with web-test-runner.register.config.js.
 import {expect} from '@esm-bundle/chai';
 import {CardElement, ButtonElement} from '../index.js';
 

@@ -1,4 +1,4 @@
-// Cheap path (#35): static config only — no runtime module, no listeners, one resolve per class.
+// Cheap path: static config only — no runtime module, no listeners, one resolve per class.
 // Runs in its own page (separate file), before anything calls applyConfig/loadConfig.
 import {expect} from '@esm-bundle/chai';
 

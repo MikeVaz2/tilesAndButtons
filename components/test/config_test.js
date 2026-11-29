@@ -1,4 +1,4 @@
-// Configuration pattern (#35): static, dynamic (configure) and runtime (applyConfig / loadConfig).
+// Configuration pattern: static, dynamic (configure) and runtime (applyConfig / loadConfig).
 import {expect} from '@esm-bundle/chai';
 import {ButtonElement, CardElement} from '../index.js';
 import {findBase} from '../withConfig.js';

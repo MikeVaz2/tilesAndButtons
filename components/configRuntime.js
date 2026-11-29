@@ -1,4 +1,4 @@
-// Runtime half of the configuration pattern (#35). Loaded with import() the first time
+// Runtime half of the configuration pattern. Loaded with import() the first time
 // applyConfig() or loadConfig() runs, so static-only components never pay for it.
 import {connected, known, isPlainObject, findBase, isBase, ownStatic, syncConfigAttributes} from './withConfig.js';
 

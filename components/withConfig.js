@@ -1,4 +1,4 @@
-// Configuration pattern for the base component (#35). See README "Configuration".
+// Configuration pattern for the base component. See README "Configuration".
 //
 // Cheap path (this file, synchronous): `static config` per class, merged down the
 // prototype chain, frozen and cached; `configure()` returns a configured subclass.
@@ -67,7 +67,7 @@ function deepFreeze(v) {
   return v;
 }
 
-/** A class's own static config, plus legacy `static tagName` / `nameSpace` (until #34). */
+/** A class's own static config, plus legacy `static tagName` / `nameSpace`. */
 export function ownStatic(C) {
   const own = Object.hasOwn(C, 'config') && isPlainObject(C.config) ? {...C.config} : {};
   for (const key of NAME_KEYS) {

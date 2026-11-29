@@ -1,13 +1,13 @@
 // Generates 03-demo.md: the template with ../../space/space.css and space.js inlined.
-// Why: tilesDeck copies only the theme assets into a built deck (gap: issue #58), so
-// the live demo carries its own copy of the space module. Remove this once #58 lands.
+// Why: tilesDeck copies only the theme assets into a built deck, so the live demo
+// carries its own copy of the space module. Remove this once tilesDeck can copy it.
 //
 //   node inline-space.mjs           write 03-demo.md
 //   node inline-space.mjs --check   fail if 03-demo.md is out of date
 //
-// Build the deck with tilesDeck (public soon). From the LifeStyle monorepo root:
-//   node projects/tilesDeck/bin/build.js \
-//   projects/tilesAndButtons/decks/space projects/tilesAndButtons/decks/space/dist --title "Space model"
+// Build the deck with tilesDeck (https://github.com/tilesbuttons/tilesDeck). From the
+// tilesDeck folder, with this repository next to it:
+//   node bin/build.js ../tilesAndButtons/decks/space ../tilesAndButtons/decks/space/dist --title "Space model"
 import {readFileSync, writeFileSync} from 'node:fs';
 import process from 'node:process';
 

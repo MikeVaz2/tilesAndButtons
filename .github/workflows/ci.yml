@@ -1,7 +1,6 @@
 name: tests
 
-# Used once tilesAndButtons is its own repository. GitHub ignores this file inside the
-# LifeStyle monorepo, where .github/workflows/tilesandbuttons.yml runs the same suites.
+# Runs the package suites on every push and pull request.
 # Each package installs and tests on its own, in the official Playwright image.
 on:
   push:

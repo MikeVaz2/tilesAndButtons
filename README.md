@@ -33,8 +33,15 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how the packages fit together, [CONTR
 
 ## Decks
 
-Philosophy decks live in `decks/<name>/` and are built with tilesDeck (public soon). The commands below are written relative to the LifeStyle monorepo root, where tilesDeck lives in `projects/tilesDeck/`. Theming deck (output in git-ignored `dist/`; preview with `node projects/tilesDeck/bin/serve.js projects/tilesAndButtons/decks/theming/dist 8080`):
+Philosophy decks live in `decks/<name>/` and are built with [tilesDeck](https://github.com/tilesbuttons/tilesDeck). Clone tilesDeck next to this repository and run `npm install` there. Then build the theming deck from the tilesDeck folder. The output goes to a git-ignored `dist/`.
 
 ```sh
-node projects/tilesDeck/bin/build.js projects/tilesAndButtons/decks/theming projects/tilesAndButtons/decks/theming/dist --title "Theming"
+node bin/build.js ../tilesAndButtons/decks/theming ../tilesAndButtons/decks/theming/dist --title "Theming"
+node bin/serve.js ../tilesAndButtons/decks/theming/dist 8080
 ```
+
+## How this repo is synced
+
+This repo is a snapshot of the maintainers' main repository. A sync script copies the `tilesAndButtons` folder here, so the history starts fresh and the full history stays upstream.
+
+Pull requests are welcome here. We apply them upstream and the next sync brings them back.

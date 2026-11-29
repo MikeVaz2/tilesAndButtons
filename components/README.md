@@ -97,7 +97,7 @@ Scalar keys listed in `static configAttributes` (default: `surface` → `data-su
 ### Notes
 
 - Components use `this.internals` (lazily attached `ElementInternals`), never `attachInternals()` directly, so the base can share it.
-- Registration still uses the legacy `static tagName` / `nameSpace` until #34; they are readable in `resolvedConfig`.
+- Registration still uses the legacy `static tagName` / `nameSpace` for now; they are readable in `resolvedConfig`.
 
 ## Gestures
 

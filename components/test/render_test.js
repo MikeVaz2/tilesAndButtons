@@ -1,4 +1,4 @@
-// tb-button and tb-card render without Lit (#108). Runs with web-test-runner.render.config.js.
+// tb-button and tb-card render without Lit. Runs with web-test-runner.render.config.js.
 import {expect} from '@esm-bundle/chai';
 import {CardElement, ButtonElement, h} from '../index.js';
 

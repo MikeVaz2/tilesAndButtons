@@ -1,4 +1,4 @@
-// Components inherit the relative space model (#25). Runs with web-test-runner.space.config.js.
+// Components inherit the relative space model. Runs with web-test-runner.space.config.js.
 import {expect} from '@esm-bundle/chai';
 import {CardElement, ButtonElement} from '../index.js';
 

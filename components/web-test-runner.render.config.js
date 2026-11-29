@@ -1,6 +1,6 @@
 import {playwrightLauncher} from '@web/test-runner-playwright';
 
-// Render tests for the native components (#108). BROWSERS=chromium,firefox,webkit (default: all).
+// Render tests for the native components. BROWSERS=chromium,firefox,webkit (default: all).
 const names = (process.env.BROWSERS || 'chromium,firefox,webkit').split(',');
 
 export default {

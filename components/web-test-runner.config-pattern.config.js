@@ -1,6 +1,6 @@
 import {playwrightLauncher} from '@web/test-runner-playwright';
 
-// Configuration-pattern tests (#35). BROWSERS=chromium,firefox,webkit (default: all).
+// Configuration-pattern tests. BROWSERS=chromium,firefox,webkit (default: all).
 const names = (process.env.BROWSERS || 'chromium,firefox,webkit').split(',');
 
 export default {

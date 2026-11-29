@@ -1,4 +1,4 @@
-// ESLint config for this folder (run: npm install && npm run lint). The LifeStyle monorepo lints it with its own root config.
+// ESLint config for this folder (run: npm install && npm run lint).
 import js from '@eslint/js';
 import globals from 'globals';
 
